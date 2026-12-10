@@ -12,8 +12,10 @@ TripTech's deployment go in it. Those live in TripTech's private repos.
 - `main` is the trunk. Work goes on a feature branch with a PR to `main`.
 - **Release:** push an annotated tag `v0.14.6-ttN` on `main`.
   `.github/workflows/tt-docker-build.yml` builds `ghcr.io/triptechtravel/sequin:<tag>`
-  (linux/amd64, ~7 min). Add the release to [CHANGELOG.md](CHANGELOG.md) under a
-  dated `(ttN)` heading with its compare link, as the existing entries do.
+  as one multi-arch tag (linux/amd64 + linux/arm64, each built natively on its own
+  runner, then merged into a manifest list). Add the release to
+  [CHANGELOG.md](CHANGELOG.md) under a dated `(ttN)` heading with its compare link,
+  as the existing entries do.
 - `signoff-commit.yml` and the other upstream workflows use upstream's warp runners
   and never run here. CI does not test this fork: run the suite locally (below).
 - Upstream's inherited branches are deleted; their tips are kept under hidden
